@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #1a1a1a;
+    --bg-elevated: #1f1f1f;
+    --fg: #e6e6e6;
+    --fg-secondary: #b8b8b8;     /* lifted from #a8a8a8 → 8.7:1 on bg */
+    --fg-tertiary: #8a8a8a;      /* lifted from #6b6b6b → 5.0:1 on bg, AA at small sizes */
+    --border: #2a2a2a;
+    --border-strong: #3a3a3a;
+    --accent: #5db7a0;
+
+    /* Theme-flipping overlays — light in dark mode, dark in light mode. */
+    --surface-hover: rgba(255, 255, 255, 0.04);
+    --surface-active: rgba(255, 255, 255, 0.06);
+    --surface-strong: rgba(255, 255, 255, 0.10);
+    --scrim: rgba(0, 0, 0, 0.40);
+
+    /* Graph canvas — flip with theme. */
+    --graph-edge: rgba(255, 255, 255, 0.06);
+    --graph-edge-lit: rgba(255, 255, 255, 0.18);
+    --graph-edge-dim: rgba(255, 255, 255, 0.025);
+    --graph-select-ring: #ffffff;
+    --graph-bubble-bg: #1f1f1f;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fafaf8;
+      --bg-elevated: #ffffff;
+      --fg: #1a1a1a;
+      --fg-secondary: #3a3a3a;     /* darker for stronger contrast */
+      --fg-tertiary: #6b6b6b;      /* darker → 4.7:1 on bg, AA at small sizes */
+      --border: #e5e3df;
+      --border-strong: #cdcac4;
+      --accent: #2f8a72;
+
+      --surface-hover: rgba(0, 0, 0, 0.04);
+      --surface-active: rgba(0, 0, 0, 0.06);
+      --surface-strong: rgba(0, 0, 0, 0.08);
+      --scrim: rgba(0, 0, 0, 0.30);
+
+      --graph-edge: rgba(0, 0, 0, 0.10);
+      --graph-edge-lit: rgba(0, 0, 0, 0.32);
+      --graph-edge-dim: rgba(0, 0, 0, 0.04);
+      --graph-select-ring: #1a1a1a;
+      --graph-bubble-bg: #ffffff;
+    }
+  }
+
+  html, body {
+    /* Body is transparent so the BrowserWindow vibrancy material is visible
+       under elements that have no explicit background (e.g. the sidebar). */
+    background: transparent;
+    margin: 0;
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    font-feature-settings: "kern", "liga", "calt";
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  /* Disable native cursor selection on UI chrome — content areas re-enable it. */
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input, textarea, [contenteditable], .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Honour prefers-reduced-motion globally — collapse animations and
+ * transitions to near-zero duration. Script-driven motion (the force-graph
+ * simulation) is paused separately in JS using matchMedia. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
